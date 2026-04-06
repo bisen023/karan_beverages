@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>KaranBeverages</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-sky-100 text-slate-900">
+    <header class="shadow-md" style="background: linear-gradient(to right, #0891b2, #0ea5e9); color: white;">
+      <div class="mx-auto flex flex-col sm:flex-row gap-4 max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+        <a href="<%= root_path %>" class="group text-center sm:text-left block cursor-pointer transition">
+          <span class="block text-xl font-bold tracking-tight text-white drop-shadow-sm">Karan Beverages</span>
+          <span class="block text-sm font-medium mt-1" style="color: #e0f2fe;">Clean water delivered to your home.</span>
+        </a>
+
+        <nav class="flex flex-wrap items-center justify-center gap-3 text-sm font-medium text-white">
+          <%= link_to "Home", root_path, class: "rounded-md px-3 py-2 opacity-90 hover:opacity-100 transition", style: "color: white;" %>
+          <%= link_to "Products", products_path, class: "rounded-md px-3 py-2 opacity-90 hover:opacity-100 transition", style: "color: white;" %>
+          <%= link_to "About", about_path, class: "rounded-md px-3 py-2 opacity-90 hover:opacity-100 transition", style: "color: white;" %>
+          <%= link_to "Contact", contact_path, class: "rounded-md px-3 py-2 opacity-90 hover:opacity-100 transition", style: "color: white;" %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto flex-grow w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <%= yield %>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-slate-900 text-slate-300">
+      <div class="mx-auto flex flex-col gap-6 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div>
+          <p class="text-sm font-semibold text-white">Karan Beverages</p>
+          <p class="mt-1 text-sm text-slate-400">Clean, fresh water delivered to your home.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <%= link_to "Home", root_path, class: "hover:text-white" %>
+          <%= link_to "Products", products_path, class: "hover:text-white" %>
+          <%= link_to "About", about_path, class: "hover:text-white" %>
+          <%= link_to "Contact", contact_path, class: "hover:text-white" %>
+        </div>
+        <p class="text-sm text-slate-500">© <%= Time.current.year %> Karan Beverages. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
